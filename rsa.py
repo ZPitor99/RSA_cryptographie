@@ -1,0 +1,46 @@
+from rsa_tools import *
+
+"""
+    _summary_
+    Mise en place des fonction de rsa et une application via la fonction rsa_demo
+"""
+
+def decode_rsa(n: int, p: int, e: int, m: int):
+    assert est_premier(n) and est_premier(p), "n et p doivent être premier"
+    assert n != p, "n et p doivent être distinct"
+    assert e > 0, "e doit être strictement positif"
+
+    N = n * p
+
+    phi_N = indicatrice_euler_decompositon(N)
+
+    d = inverse_modulaire(e, phi_N)
+    print("d :", d)
+
+    message_decode = exponentiation_modulaire(m, N, d)
+
+    return message_decode
+
+
+def code_rsa(N: int, e: int, m: int):
+    assert e > 0, "e doit être strictement positif"
+    assert m < N, "m doit être inférieur à N"
+
+    message_code = exponentiation_modulaire(m, N, e)
+
+    return message_code
+
+
+def rsa_demo(n: int, p: int, e: int, m: int):
+    print("La clef secrète est n:", n, "et p:", p)
+    print("La clef publique est N:", n * p, "et e:", e)
+
+    c1 = code_rsa(n * p, e, m)
+    print("Le message codé est :", c1)
+
+    c2 = decode_rsa(n, p, e, c1)
+    print("Le message décodé est :", c2)
+    return m == c2
+
+
+print(rsa_demo(101, 103, 7, 10331))
