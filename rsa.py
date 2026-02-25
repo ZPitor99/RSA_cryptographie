@@ -6,6 +6,18 @@ from rsa_tools import *
 """
 
 def decode_rsa(n: int, p: int, e: int, m: int):
+    """
+    Dechiffre le message m grâce au système rsa.
+    Args:
+        n(int): Un entier naturel premier, distinct de p
+        p(int): Un entier naturel premier, distinct de n
+        e(int): Un entier strictement positif, premier avec phi(N)
+        m(int): Un entier correspondant au mot à déchiffer
+
+    Returns:
+        int: Le message déchiffré par le rsa
+
+    """
     assert est_premier(n) and est_premier(p), "n et p doivent être premier"
     assert n != p, "n et p doivent être distinct"
     assert e > 0, "e doit être strictement positif"
@@ -23,6 +35,17 @@ def decode_rsa(n: int, p: int, e: int, m: int):
 
 
 def code_rsa(N: int, e: int, m: int):
+    """
+    Chiffre le message m grâce au système rsa.
+    Args:
+        N(int): Un entier naturel, produit de n et p
+        e(int): Un entier strictement positif, premier avec phi(N)
+        m(int): Un entier correspondant au mot à chiffer, premier avec N et inférieur à N
+
+    Returns:
+        int: Le message chiffré par le rsa
+
+    """
     assert e > 0, "e doit être strictement positif"
     assert m < N, "m doit être inférieur à N"
 
