@@ -5,6 +5,7 @@ import math
     Ensemble de fonctions pour les outils de base de la cryptographie RSA
 """
 
+
 def est_premier(n: int):
     """
     Vérifie si le nombre n est premier
@@ -22,9 +23,34 @@ def est_premier(n: int):
     return True
 
 
+def liste_des_premiers(n: int):
+    """
+    Donne la liste des nombres premiers jusqu'à n
+    Args:
+        n: Le nombre limite
+
+    Returns:
+        list[int]: La liste des premiers
+    """
+
+    assert n >= 2, "n doit être supérieur ou égal à 2"
+
+    l_premier = [2]
+    for i in range(3, n + 1):
+        flag = True
+        for e in l_premier:
+            if i % e == 0:
+                flag = False
+                break
+        if flag:
+            l_premier.append(i)
+
+    return l_premier
+
+
 def decomposition_primaire(n: int):
     """
-    Décompose un nombre entier en facteurs premiers
+    Décompose un nombre entier en facteurs premiers sous forme de liste
     Args:
         n(int): Le nombre entier à décomposer
 
@@ -35,7 +61,8 @@ def decomposition_primaire(n: int):
     if est_premier(n):
         return [n]
 
-    l_premier = [i for i in range(2, n + 1) if est_premier(i)]
+    l_premier = liste_des_premiers(n)
+    # l_premier = [i for i in range(2, n + 1) if est_premier(i)]
 
     decomposition_p = []
     for premier in l_premier:
@@ -43,23 +70,21 @@ def decomposition_primaire(n: int):
         while n % premier == 0:
             n = n // premier
             decomposition_p.append(premier)
-
-    # Si n'est premier → pas de decomposition → renvoie n
     return decomposition_p
 
 
 def regroupement_puissance(l: list[int]):
     """
-    Regroupe les facteurs premiers par valeur et compte leurs occurrences
+    Regroupe les facteurs par valeur et compte leurs occurrences (puissance)
     Args:
-        l(list[int]): Liste des facteurs premiers
+        l(list[int]): Liste des facteurs
 
     Returns:
         list[tuple[int, int]]: Liste de tuples (facteur, puissance)
 
     """
     assert len(l) > 0, "liste de facteurs premiers non vide"
-    
+
     if len(l) == 1:
         return [(l[0], 1)]
 
@@ -91,6 +116,7 @@ def indicatrice_euler(t: tuple[int, int]):
 
     """
     assert (t[1] > 0), "puissance non valide"
+    assert est_premier(t[0])
     return t[0] ** t[1] - t[0] ** (t[1] - 1)
 
 
@@ -119,6 +145,7 @@ def indicatrice_euler_decompositon(n: int):
 def bezout(a: int, b: int):
     """
     Calcule les coefficients de Bézout selon l'algorithme d'Euclide étendu
+    Utilisation de l'algo d'Euclide étendu pour calculer les coefs de bezout
     Args:
         a(int): Premier nombre entier
         b(int): Deuxième nombre entier
@@ -141,6 +168,7 @@ def bezout(a: int, b: int):
 def inverse_modulaire(a: int, b: int):
     """
     Calcule l'inverse modulaire de a modulo b
+    bezout : (au + bv = 1), v est l'inverse de b modulo a et u est l'inverse de a modulo b
     Args:
         a(int): Le nombre dont calculer l'inverse
         b(int): Le modulo
@@ -164,7 +192,8 @@ def inverse_modulaire(a: int, b: int):
 
 def exponentiation_modulaire(m: int, n: int, e: int):
     """
-    Calcule m^e modulo n de manière efficace en binaire
+    Calcule m^e modulo n de manière efficace par l'exponentiation binaire
+    M^(2^k+1) = (M^(2^k))^2
     Args:
         m(int): La base
         n(int): Le modulo
@@ -178,9 +207,8 @@ def exponentiation_modulaire(m: int, n: int, e: int):
 
     # Décomposition binaire de e
     base2_e = bin(e)[2:] if e >= 0 else bin(e)[3:]
-    base2_e = base2_e
 
-    # Calcul des m à la puissance, la suite des puissances de 2, le tout modulo n
+    # Calcul des m à la puissance la suite des puissances de 2, le tout modulo n
     puissance_modulo = [m % n]
     for i in range(1, len(base2_e)):
         puissance_modulo.append((puissance_modulo[i - 1] * puissance_modulo[i - 1]) % n)
@@ -193,3 +221,11 @@ def exponentiation_modulaire(m: int, n: int, e: int):
             total *= puissance_modulo[i]
             total %= n
     return total
+
+print(decomposition_primaire(6000))
+
+print(indicatrice_euler_decompositon(6000))
+
+print(bezout(23,8000))
+
+print(exponentiation_modulaire(7166,11227,6295))

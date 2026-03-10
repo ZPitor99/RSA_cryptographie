@@ -5,6 +5,7 @@ from rsa_tools import *
     Mise en place des fonction de rsa et une application via la fonction rsa_demo
 """
 
+
 def decode_rsa(n: int, p: int, e: int, m: int):
     """
     Dechiffre le message m grâce au système rsa.
@@ -23,6 +24,7 @@ def decode_rsa(n: int, p: int, e: int, m: int):
     assert e > 0, "e doit être strictement positif"
 
     N = n * p
+    assert m < N, "M doit être inférieur à N"
 
     phi_N = indicatrice_euler_decompositon(N)
 
@@ -66,4 +68,6 @@ def rsa_demo(n: int, p: int, e: int, m: int):
     return m == c2
 
 
-print(rsa_demo(101, 103, 7, 10331))
+#print(rsa_demo(103, 109, 7, 10331))
+
+print(decode_rsa(103, 109, 7, 7166))

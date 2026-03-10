@@ -28,7 +28,7 @@ def codage_vername(mot: str, clef: str):
     return resultat
 
 
-code = codage_vername('11010001101', '101')
-decode = codage_vername(code, '101')
+code = codage_vername('10001110110', '0011')
+decode = codage_vername(code, '0011')
 
 print("Vername :\n", code, decode)
